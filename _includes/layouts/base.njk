@@ -33,8 +33,27 @@
 		<link rel="stylesheet" href="/css/katex.min.css">
 		{%- endif %}
 
-		<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-		<meta name="theme-color" content="#15202b" media="(prefers-color-scheme: dark)">
+		<meta name="theme-color" content="#fdf6e3">
+		<script>
+			(function () {
+				var theme;
+				try {
+					theme = localStorage.getItem("theme");
+				} catch (e) {}
+				if (theme !== "light" && theme !== "dark") {
+					theme =
+						window.matchMedia &&
+						window.matchMedia("(prefers-color-scheme: dark)").matches
+							? "dark"
+							: "light";
+				}
+				document.documentElement.dataset.theme = theme;
+				var meta = document.querySelector('meta[name="theme-color"]');
+				if (meta) {
+					meta.setAttribute("content", theme === "dark" ? "#002b36" : "#fdf6e3");
+				}
+			})();
+		</script>
 		<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 		<link rel="icon" href="/img/favicon-32x32.png" type="image/png" sizes="32x32">
 		<link rel="apple-touch-icon" href="/img/apple-touch-icon.png" sizes="180x180">
@@ -54,8 +73,6 @@
 		{%- css %}* { box-sizing: border-box; }{% endcss %}
 		{#- Add the contents of a file to the bundle #}
 		{%- css %}{% include "public/css/index.css" %}{% endcss %}
-		{#- Or add from node_modules #}
-		{# {%- css %}{% include "node_modules/prismjs/themes/prism-okaidia.css" %}{% endcss %} #}
 
 		{#- Render the CSS bundle using Inlined CSS (for the fastest site performance in production) #}
 		<style>{% getBundle "css" %}</style>
@@ -75,6 +92,12 @@
 				{%- for entry in collections.all | eleventyNavigation %}
 					<li class="nav-item"><a href="{{ entry.url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
 				{%- endfor %}
+					<li class="nav-item nav-toggle">
+						<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme" hidden>
+							<svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+							<svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+						</button>
+					</li>
 					<li class="nav-item nav-icon">
 						<a href="/feed/feed.xml" aria-label="RSS feed" title="RSS feed">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
@@ -88,6 +111,49 @@
 			{{ content | safe }}
 		</main>
 
+
+		<script>
+			(function () {
+				var button = document.getElementById("theme-toggle");
+				if (!button) return;
+				var root = document.documentElement;
+
+				function apply(theme) {
+					root.dataset.theme = theme;
+					var next = theme === "dark" ? "light" : "dark";
+					button.setAttribute("aria-label", "Switch to " + next + " mode");
+					button.setAttribute("title", "Switch to " + next + " mode");
+					var meta = document.querySelector('meta[name="theme-color"]');
+					if (meta) {
+						meta.setAttribute("content", theme === "dark" ? "#002b36" : "#fdf6e3");
+					}
+				}
+
+				apply(root.dataset.theme === "dark" ? "dark" : "light");
+				button.hidden = false;
+
+				button.addEventListener("click", function () {
+					var theme = root.dataset.theme === "dark" ? "light" : "dark";
+					try {
+						localStorage.setItem("theme", theme);
+					} catch (e) {}
+					apply(theme);
+				});
+
+				var stored = null;
+				try {
+					stored = localStorage.getItem("theme");
+				} catch (e) {}
+				if (!stored && window.matchMedia) {
+					var media = window.matchMedia("(prefers-color-scheme: dark)");
+					if (media.addEventListener) {
+						media.addEventListener("change", function (event) {
+							apply(event.matches ? "dark" : "light");
+						});
+					}
+				}
+			})();
+		</script>
 
 		<!-- Current page: {{ page.url | htmlBaseUrl }} -->
 	</body>

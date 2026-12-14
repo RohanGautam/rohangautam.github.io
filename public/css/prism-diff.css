@@ -8,11 +8,11 @@ pre[class*="language-diff-"] {
 	padding-right: var(--eleventy-code-padding);
 }
 .token.deleted {
-	background-color: hsl(0, 51%, 37%);
+	background-color: rgba(220, 50, 47, 0.22);
 	color: inherit;
 }
 .token.inserted {
-	background-color: hsl(126, 31%, 39%);
+	background-color: rgba(133, 153, 0, 0.22);
 	color: inherit;
 }
 

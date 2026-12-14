@@ -17,6 +17,7 @@ Personal blog built with [Eleventy](https://www.11ty.dev/) (now [Build Awesome](
 ## Content notes
 
 - Posts live in `content/blog/`. Frontmatter supports `title`, `description`, and `tags`.
+- Theme uses Solarized light and dark palettes (contrast-adjusted text and links), follows the system preference by default and remembers an explicit choice from the nav toggle in `localStorage`.
 - Math uses `$...$` via `@vscode/markdown-it-katex`; the KaTeX stylesheet and fonts are self-hosted and only linked on pages that contain math.
 - Images: `{% image "./file.png", "alt text" %}` (pass `true` as the third argument to render a `<figcaption>`).
 - Video: `{% video "name", "alt text", width, height, true %}`; expects `public/videos/name.mp4`, `name.webm`, and `name-poster.webp`.
