@@ -34,18 +34,18 @@
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
-	--background-color: #002b36;
+	--background-color: #001f28;
 	--background-color-alt: #073642;
-	--text-color: #93a1a1;
-	--text-color-heading: #eee8d5;
-	--text-color-muted: #7f999f;
-	--text-color-link: #3ea3dd;
-	--text-color-link-active: #ef78b3;
-	--text-color-link-visited: #8a8fe0;
+	--text-color: #b5c2c2;
+	--text-color-heading: #fdf6e3;
+	--text-color-muted: #93a1a1;
+	--text-color-link: #57b6ec;
+	--text-color-link-active: #f58cc0;
+	--text-color-link-visited: #a6aaef;
 	--border-color: #0f4350;
 	--code-bg: #073642;
-	--code-fg: #93a1a1;
-	--syntax-comment: #88a0a5;
+	--code-fg: #b5c2c2;
+	--syntax-comment: #93a1a1;
 	--syntax-green: #9aad1e;
 	--syntax-cyan: #3bbcb2;
 	--syntax-magenta: #ef78b3;
@@ -57,18 +57,18 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme]) {
 		color-scheme: dark;
-		--background-color: #002b36;
+		--background-color: #001f28;
 		--background-color-alt: #073642;
-		--text-color: #93a1a1;
-		--text-color-heading: #eee8d5;
-		--text-color-muted: #7f999f;
-		--text-color-link: #3ea3dd;
-		--text-color-link-active: #ef78b3;
-		--text-color-link-visited: #8a8fe0;
+		--text-color: #b5c2c2;
+		--text-color-heading: #fdf6e3;
+		--text-color-muted: #93a1a1;
+		--text-color-link: #57b6ec;
+		--text-color-link-active: #f58cc0;
+		--text-color-link-visited: #a6aaef;
 		--border-color: #0f4350;
 		--code-bg: #073642;
-		--code-fg: #93a1a1;
-		--syntax-comment: #88a0a5;
+		--code-fg: #b5c2c2;
+		--syntax-comment: #93a1a1;
 		--syntax-green: #9aad1e;
 		--syntax-cyan: #3bbcb2;
 		--syntax-magenta: #ef78b3;

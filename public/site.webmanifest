@@ -9,8 +9,8 @@
 			"sizes": "180x180"
 		}
 	],
-	"theme_color": "#002b36",
-	"background_color": "#002b36",
+	"theme_color": "#001f28",
+	"background_color": "#001f28",
 	"display": "standalone",
 	"start_url": "/"
 }
