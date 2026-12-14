@@ -16,7 +16,7 @@ Personal blog built with [Eleventy](https://www.11ty.dev/) (now [Build Awesome](
 
 ## Content notes
 
-- Posts live in `content/blog/`. Frontmatter supports `title`, `description`, `tags`, and an optional `image` path for social cards (falls back to `/img/og-default.png`).
+- Posts live in `content/blog/`. Frontmatter supports `title`, `description`, and `tags`.
 - Math uses `$...$` via `@vscode/markdown-it-katex`; the KaTeX stylesheet and fonts are self-hosted and only linked on pages that contain math.
 - Images: `{% image "./file.png", "alt text" %}` (pass `true` as the third argument to render a `<figcaption>`).
 - Video: `{% video "name", "alt text", width, height, true %}`; expects `public/videos/name.mp4`, `name.webm`, and `name-poster.webp`.
