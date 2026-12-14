@@ -1,0 +1,16 @@
+{
+	"name": "Rohan's blog",
+	"short_name": "Rohan's blog",
+	"icons": [
+		{ "src": "/img/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+		{
+			"src": "/img/apple-touch-icon.png",
+			"type": "image/png",
+			"sizes": "180x180"
+		}
+	],
+	"theme_color": "#15202b",
+	"background_color": "#15202b",
+	"display": "standalone",
+	"start_url": "/"
+}
