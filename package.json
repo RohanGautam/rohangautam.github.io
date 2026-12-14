@@ -8,15 +8,18 @@
 		"start": "npx @11ty/eleventy --serve --quiet",
 		"debug": "DEBUG=Eleventy* npx @11ty/eleventy",
 		"debugstart": "DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
-		"benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy"
+		"benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
 	},
+	"packageManager": "yarn@1.22.22",
 	"repository": {
 		"type": "git",
 		"url": "git://github.com/11ty/eleventy-base-blog.git"
 	},
 	"license": "MIT",
 	"engines": {
-		"node": ">=14"
+		"node": ">=22"
 	},
 	"devDependencies": {
 		"@11ty/eleventy": "^2.0.1",

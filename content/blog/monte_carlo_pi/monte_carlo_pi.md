@@ -7,13 +7,13 @@ tags:
   - montecarlo
 ---
 
-## Buffon's needle 
+## Buffon's needle
+
 > Discussion on [X](https://x.com/rohang_yall/status/1792705027217473707)
 
-The  Buffon's Needle experiment is a cool Monte Carlo method to approximate π! 🪡
+The Buffon's Needle experiment is a cool Monte Carlo method to approximate π! 🪡
 
 {% image "./ezgif-7-71edd53516.gif", "gif of simulation of needles and pi value being highlighted"%}
-
 
 When you throw a needle of length $L$ onto a piece of ruled paper, it intersects the lines if $x <= L\sin(\theta)$, where 𝑥 is the distance from the bottom of the needle to the closest line above it.
 
@@ -24,7 +24,6 @@ Assuming that 𝑥 and 𝜃 are uniformly distributed, for an intersection, we r
 $$
 P(\text{intersection}) = \int_{0}^{\pi}\int_{0}^{L\sin\theta}\frac{1}{D\pi}dxd\theta = \frac{2L}{D\pi}
 $$
-
 
 We can estimate the probability of intersection via repeated random trials (needles intersecting line / needles thrown) and rearrange the equation to get a Monte Carlo approximation of π:
 
