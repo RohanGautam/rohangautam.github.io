@@ -1,13 +1,30 @@
-# eleventy-base-blog v8
+# Rohan's blog
 
-Modified from the [Eleventy base blog](https://github.com/11ty/eleventy-base-blog).
+Personal blog built with [Eleventy](https://www.11ty.dev/) (now [Build Awesome](https://build.awesome.me/)), based on the Eleventy base blog. Deployed to GitHub Pages.
 
-[Using custom actions workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
+## Requirements
 
-[Example for github actions deployment](https://github.com/actions/starter-workflows/blob/main/pages/nextjs.yml)
+- Node.js 22 or newer (CI runs Node 24 LTS)
+- Yarn 1.22.x, pinned via `packageManager` (`corepack enable`, or use `npx yarn@1.22.22`)
 
-# to run blog (development)
+## Commands
 
-```bash
-yarn start
-```
+- `yarn start` — development server with live reload
+- `yarn build` — production build into `_site/`
+- `yarn format` — format files with Prettier
+- `yarn format:check` — verify formatting (run in CI)
+
+## Content notes
+
+- Posts live in `content/blog/`. Frontmatter supports `title`, `description`, `tags`, and an optional `image` path for social cards (falls back to `/img/og-default.png`).
+- Math uses `$...$` via `@vscode/markdown-it-katex`; the KaTeX stylesheet and fonts are self-hosted and only linked on pages that contain math.
+- Images: `{% image "./file.png", "alt text" %}` (pass `true` as the third argument to render a `<figcaption>`).
+- Video: `{% video "name", "alt text", width, height, true %}`; expects `public/videos/name.mp4`, `name.webm`, and `name-poster.webp`.
+
+## Deployment
+
+[`.github/workflows/build_ghpages.yml`](.github/workflows/build_ghpages.yml) installs with `--frozen-lockfile`, checks formatting and builds on pull requests, and deploys to GitHub Pages on pushes to `main`.
+
+## Decisions
+
+Architecture decisions are recorded in [`docs/adr/`](docs/adr/). To start the dev server locally, run `yarn start`.
