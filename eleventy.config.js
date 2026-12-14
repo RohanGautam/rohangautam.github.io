@@ -19,7 +19,6 @@ export default function (eleventyConfig) {
 	// For example, `./public/css/` ends up in `_site/css/`
 	eleventyConfig.addPassthroughCopy({
 		"./public/": "/",
-		"./node_modules/prismjs/themes/prism-okaidia.css": "/css/prism-okaidia.css",
 		"./node_modules/katex/dist/katex.min.css": "/css/katex.min.css",
 		"./node_modules/katex/dist/fonts/": "/css/fonts/",
 	});
