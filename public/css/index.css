@@ -36,8 +36,8 @@
 	color-scheme: dark;
 	--background-color: #002b36;
 	--background-color-alt: #073642;
-	--text-color: #839496;
-	--text-color-heading: #93a1a1;
+	--text-color: #93a1a1;
+	--text-color-heading: #eee8d5;
 	--text-color-muted: #7f999f;
 	--text-color-link: #3ea3dd;
 	--text-color-link-active: #ef78b3;
@@ -59,8 +59,8 @@
 		color-scheme: dark;
 		--background-color: #002b36;
 		--background-color-alt: #073642;
-		--text-color: #839496;
-		--text-color-heading: #93a1a1;
+		--text-color: #93a1a1;
+		--text-color-heading: #eee8d5;
 		--text-color-muted: #7f999f;
 		--text-color-link: #3ea3dd;
 		--text-color-link-active: #ef78b3;
