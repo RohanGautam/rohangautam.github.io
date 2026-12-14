@@ -162,6 +162,9 @@ header {
 }
 
 /* Nav */
+header nav {
+	flex: 1;
+}
 .nav {
 	display: flex;
 	flex: 1;
