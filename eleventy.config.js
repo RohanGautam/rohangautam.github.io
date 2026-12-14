@@ -1,7 +1,7 @@
 import { DateTime } from "luxon";
 import markdownItAnchor from "markdown-it-anchor";
 import markdownItFootnote from "markdown-it-footnote";
-import markdownItLatex from "markdown-it-katex";
+import markdownItKatex from "@vscode/markdown-it-katex";
 import markdownItToc from "markdown-it-toc-done-right";
 
 import pluginRss from "@11ty/eleventy-plugin-rss";
@@ -12,12 +12,16 @@ import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 import pluginDrafts from "./eleventy.config.drafts.js";
 import pluginImages from "./eleventy.config.images.js";
 
+const markdownItLatex = markdownItKatex.default ?? markdownItKatex;
+
 export default function (eleventyConfig) {
 	// Copy the contents of the `public` folder to the output folder
 	// For example, `./public/css/` ends up in `_site/css/`
 	eleventyConfig.addPassthroughCopy({
 		"./public/": "/",
 		"./node_modules/prismjs/themes/prism-okaidia.css": "/css/prism-okaidia.css",
+		"./node_modules/katex/dist/katex.min.css": "/css/katex.min.css",
+		"./node_modules/katex/dist/fonts/": "/css/fonts/",
 	});
 
 	// Run Eleventy when these files change:
