@@ -26,9 +26,9 @@ In part one of this series, let's build our understanding from the ground up, st
 
 # Polynomial interpolation
 
-The goal of polynomial interpolation is to find the coefficients of a polynomial $a_0 +  a_1x + a_2x^2 + ... a_nx^n$ , such that it passes through your data points.
+The goal of polynomial interpolation is to find the coefficients of a polynomial $a_0 + a_1x + a_2x^2 + ... a_nx^n$ , such that it passes through your data points.
 
-For example, if we had 4 data points $[(x_1,y_1), (x_2,y_2),(x_3,y_3),(x_4,y_4)]$, we could fit a cubic polynomial $a_0 +  a_1x + a_2x^2 + a_3x^3$ through it by solving for $a_i$ in the following system of equations:
+For example, if we had 4 data points $[(x_1,y_1), (x_2,y_2),(x_3,y_3),(x_4,y_4)]$, we could fit a cubic polynomial $a_0 + a_1x + a_2x^2 + a_3x^3$ through it by solving for $a_i$ in the following system of equations:
 
 $$
 \begin{pmatrix}

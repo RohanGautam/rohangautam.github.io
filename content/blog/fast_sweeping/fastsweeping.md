@@ -215,4 +215,5 @@ Actually, I tried to speed this up even more by parallelising this algorithm, as
 3. And other hyperlinks on this blog :D
 
 [^1]: I use `1e3`.
+
 [^2]: The notebook has code for all the visuals in this blog as well!

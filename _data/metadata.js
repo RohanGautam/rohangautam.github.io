@@ -1,4 +1,4 @@
-module.exports = {
+export default {
 	title: "Rohan's blog",
 	url: "https://rohangautam.github.io/",
 	language: "en",
