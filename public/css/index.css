@@ -20,7 +20,7 @@
 	--text-color-link-visited: #5a5ea8;
 	--border-color: #d8d2c0;
 	--code-bg: #eee8d5;
-	--code-fg: #586e75;
+	--code-fg: #52676d;
 	--syntax-comment: #566c71;
 	--syntax-green: #5c6e00;
 	--syntax-cyan: #12736c;
@@ -45,7 +45,7 @@
 	--border-color: #0f4350;
 	--code-bg: #073642;
 	--code-fg: #93a1a1;
-	--syntax-comment: #80989d;
+	--syntax-comment: #88a0a5;
 	--syntax-green: #9aad1e;
 	--syntax-cyan: #3bbcb2;
 	--syntax-magenta: #ef78b3;
@@ -68,7 +68,7 @@
 		--border-color: #0f4350;
 		--code-bg: #073642;
 		--code-fg: #93a1a1;
-		--syntax-comment: #80989d;
+		--syntax-comment: #88a0a5;
 		--syntax-green: #9aad1e;
 		--syntax-cyan: #3bbcb2;
 		--syntax-magenta: #ef78b3;
