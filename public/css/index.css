@@ -161,11 +161,6 @@ header {
 	text-decoration: none;
 }
 
-footer {
-	padding: 1em;
-	margin-top: 2em;
-}
-
 /* Nav */
 .nav {
 	display: flex;
@@ -182,6 +177,14 @@ footer {
 }
 .nav a[href][aria-current="page"] {
 	text-decoration: underline;
+}
+.nav-icon a {
+	display: inline-flex;
+	align-items: center;
+}
+.nav-icon svg {
+	width: 1.1em;
+	height: 1.1em;
 }
 
 /* Posts list */

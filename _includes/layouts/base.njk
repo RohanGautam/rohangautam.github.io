@@ -75,6 +75,16 @@
 				{%- for entry in collections.all | eleventyNavigation %}
 					<li class="nav-item"><a href="{{ entry.url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
 				{%- endfor %}
+					<li class="nav-item nav-icon">
+						<a href="/tags/" aria-label="Tags" title="Tags">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L3 13V3h10l7.59 7.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+						</a>
+					</li>
+					<li class="nav-item nav-icon">
+						<a href="/feed/feed.xml" aria-label="RSS feed" title="RSS feed">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
+						</a>
+					</li>
 				</ul>
 			</nav>
 		</header>
@@ -83,13 +93,6 @@
 			{{ content | safe }}
 		</main>
 
-		<footer>
-			<ul class="nav">
-				<li class="nav-item"><a href="/feed/feed.xml">RSS</a></li>
-				<li class="nav-item"><a href="/tags/">Tags</a></li>
-				<li class="nav-item"><a href="https://github.com/RohanGautam">GitHub</a></li>
-			</ul>
-		</footer>
 
 		<!-- Current page: {{ page.url | htmlBaseUrl }} -->
 	</body>
