@@ -13,7 +13,7 @@ This is going to be a fun blog - we'll explore the intuition behind level sets, 
 
 [[toc]]
 
-{% image "fsm.gif","Fig 1: FSM in action", true %}
+{% video "fast-sweeping", "Fig 1: FSM in action", 640, 480, true %}
 
 I was [recently researching a problem](https://www.sciencedirect.com/science/article/pii/S0169555X25000194) that involved interface evolution over time. Our interface was represented by a set of points. To evolve this interface along its normal direction, we were approximating the normals for these points, extending the points along the normal direction, then resampling them to maintain point density - since, if the shape had expanded, the point density would have decreased. This method of propagating interfaces, involving tracking particles on the front as it evolves, is known as Lagrangian front evolution, and comes with a host of problems, such as resampling issues, handling particles that "grow into" a surface, etc.
 

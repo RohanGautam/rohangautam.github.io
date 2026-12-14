@@ -17,6 +17,14 @@ function isFullUrl(url) {
 	}
 }
 
+function escapeAttribute(value) {
+	return String(value)
+		.replaceAll("&", "&amp;")
+		.replaceAll('"', "&quot;")
+		.replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;");
+}
+
 export default function (eleventyConfig) {
 	// Eleventy Image shortcode
 	// https://www.11ty.dev/docs/plugins/image/
@@ -69,6 +77,23 @@ export default function (eleventyConfig) {
 			} else {
 				return html;
 			}
+		},
+	);
+
+	// Pre-encoded looping video shortcode (see public/videos)
+	eleventyConfig.addShortcode(
+		"video",
+		function videoShortcode(name, alt, width, height, figure = false) {
+			let base = `/videos/${name}`;
+			let html =
+				`<video autoplay loop muted playsinline preload="metadata" poster="${base}-poster.webp" width="${width}" height="${height}" aria-label="${escapeAttribute(alt)}">` +
+				`<source src="${base}.webm" type="video/webm">` +
+				`<source src="${base}.mp4" type="video/mp4">` +
+				`</video>`;
+			if (figure) {
+				return `<figure>${html}<figcaption>${escapeAttribute(alt)}</figcaption></figure>`;
+			}
+			return html;
 		},
 	);
 }

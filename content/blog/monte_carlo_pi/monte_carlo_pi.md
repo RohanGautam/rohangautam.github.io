@@ -13,7 +13,7 @@ tags:
 
 The Buffon's Needle experiment is a cool Monte Carlo method to approximate π! 🪡
 
-{% image "./ezgif-7-71edd53516.gif", "gif of simulation of needles and pi value being highlighted"%}
+{% video "montecarlo", "Simulation of needles and pi value being highlighted", 442, 468 %}
 
 When you throw a needle of length $L$ onto a piece of ruled paper, it intersects the lines if $x <= L\sin(\theta)$, where 𝑥 is the distance from the bottom of the needle to the closest line above it.
 

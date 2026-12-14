@@ -95,7 +95,7 @@ In general, $C^n$ continuity means that the $n^{th}$ derivative is continuous at
 
 I want to touch on the intuition behind basis functions before we jump into B-splines. We mentioned that control points affect the geometric shape of the curve, but how? They do this by using their corresponding basis function. The influence or "pull" that a control point has is determined by it's basis function, and there are as many basis functions as there are control points. A widely spread out basis function for a specific control point would imply that moving the control point can affect a larger part of the curve. The animation below represents this quite well.
 
-{% image "b_spline_influence.gif","Fig 5: The colored parts on the curve mark the part of the B-spline that the highlighted control point has influence over. The magnitude and extent of this influence is determined by the basis function.", true %}
+{% video "bspline-influence", "Fig 5: The colored parts on the curve mark the part of the B-spline that the highlighted control point has influence over. The magnitude and extent of this influence is determined by the basis function.", 1200, 600, true %}
 
 I found that the [Scipy docs on B spline basis functions](https://docs.scipy.org/doc/scipy/tutorial/interpolate/splines_and_polynomials.html#b-spline-basis-elements) are also a useful read!
 
