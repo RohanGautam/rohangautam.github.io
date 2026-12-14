@@ -9,4 +9,4 @@ eleventyNavigation:
 
 Hey! I'm Rohan.
 
-Hit me up on [X](https://twitter.com/rohang_yall) or [Linkedin](https://www.linkedin.com/in/rohangautam/).
+Hit me up on [X](https://twitter.com/rohang_yall), [LinkedIn](https://www.linkedin.com/in/rohangautam/), or [GitHub](https://github.com/RohanGautam).

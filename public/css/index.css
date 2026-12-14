@@ -161,6 +161,11 @@ header {
 	text-decoration: none;
 }
 
+footer {
+	padding: 1em;
+	margin-top: 2em;
+}
+
 /* Nav */
 .nav {
 	display: flex;
