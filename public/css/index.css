@@ -164,6 +164,7 @@ header {
 /* Nav */
 .nav {
 	display: flex;
+	flex: 1;
 	padding: 0;
 	margin: 0;
 	list-style: none;
@@ -177,6 +178,10 @@ header {
 }
 .nav a[href][aria-current="page"] {
 	text-decoration: underline;
+}
+.nav-icon {
+	margin-left: auto;
+	margin-right: 0;
 }
 .nav-icon a {
 	display: inline-flex;
